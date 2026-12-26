@@ -1,6 +1,13 @@
 # Ekran Alıntısı (Snipping Tool for Linux)
 
-Windows 11 **Ekran Alıntısı ve Taslak**'ın GNOME/Wayland karşılığı — Türkçe arayüz, Fluent görünüm, PyQt6.
+Windows 11 **Ekran Alıntısı ve Taslak**'ın GNOME/Wayland karşılığı — Türkçe arayüz, Fluent görünüm, PyQt6. **İlk sürüm (Python).**
+
+[![Sayfa](https://img.shields.io/badge/sayfa-huseyin--karaoglu.github.io%2Fekran--alintisi-60cdff)](https://huseyin-karaoglu.github.io/ekran-alintisi/)
+[![.deb](https://img.shields.io/badge/.deb-340%20MB-ffd43b)](https://github.com/huseyin-karaoglu/ekran-alintisi/releases/latest)
+[![selftest](https://img.shields.io/badge/selftest-38%2F38-3ddc97)](tests/selftest.py)
+[![lisans](https://img.shields.io/badge/lisans-MIT-blue)](LICENSE)
+
+![Ana pencere](docs/img/python-ana-pencere.png)
 
 ## Yakalama
 - **Yeni** düğmesi bir açılır menüdür (ana pencere, düzenleyici ve tepsi birebir aynı menü): Dikdörtgen alıntı · Serbest biçimli alıntı · Pencere alıntısı · Tam ekran alıntısı, Ekran kaydı (Dikdörtgen bölge / Pencere / Tam ekran), Renk seçici, Gecikme
@@ -74,6 +81,21 @@ ekran-alintisi selftest        38 uçtan uca test (offscreen)
 Çıkış kodları: 0 başarı, 1 hata, 2 kullanım hatası. Tek örnek IPC (`ekran-alintisi-<uid>`); ikinci çağrı çalışan örneğe iletilir.
 
 ## Kurulum
+
+### .deb ile (önerilen; ek indirme gerekmez)
+
+```bash
+curl -LO https://github.com/huseyin-karaoglu/ekran-alintisi/releases/latest/download/ekran-alintisi-py_1.0.0_amd64.deb
+sudo apt install ./ekran-alintisi-py_1.0.0_amd64.deb     # 340 MB indirme · ≈ 1,65 GB disk
+ekran-alintisi home
+ekran-alintisi hotkeys install
+```
+
+Paket gömülü CPython 3.12 + PyQt6 + torch/EasyOCR içerir (`/opt/ekran-alintisi-python`); sistem Python'una dokunmaz.
+Kaldırma: `sudo apt remove ekran-alintisi-py`.
+
+### Kaynaktan
+
 `./install.sh` — `.venv` sanal ortamı + `requirements.txt` bağımlılıkları (gerekiyorsa), uygulama simgesi, `~/.local/bin` bağlantısı, `.desktop` dosyası, GNOME pencere listesi eklentisi (`ea-windowlist@ekranalintisi.dev`); `./install.sh --hotkeys` GNOME kısayollarını da kurar. Elle kurulum: `python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt`.
 
 ## Kimlik adayları

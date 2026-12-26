@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ekran Alıntısı — Python sürümü (ilk)</title>
-<meta name="description" content="Windows 11 Ekran Alıntısı Aracı'nın GNOME/Wayland karşılığı — PyQt6 ile ilk sürüm. Video oynatıcı + düzenleyici, OCR EasyOCR.">
+<meta name="description" content="Windows 11 Ekran Alıntısı Aracı'nın GNOME/Wayland karşılığı — PyQt6 ile ilk sürüm. Gömülü çalışma zamanıyla tek .deb (340 MB).">
 <style>
   :root { --bg:#16181d; --card:#1e2129; --bd:#2e3340; --tx:#e8eaf0; --tx2:#a8aebb; --ac:#60cdff; --ok:#3ddc97; --wn:#ffb900; --py:#ffd43b; }
   * { box-sizing:border-box; }
@@ -51,7 +51,7 @@
     <img src="img/icon.png" alt="Ekran Alıntısı">
     <div>
       <h1>Ekran Alıntısı <span style="font-size:13px;font-weight:500;color:var(--py)">Python sürümü · ilk sürüm</span></h1>
-      <div class="tag">Windows 11 Ekran Alıntısı Aracı'nın GNOME/Wayland karşılığı — PyQt6 · Video oynatıcı + düzenleyici · OCR EasyOCR</div>
+      <div class="tag">Windows 11 Ekran Alıntısı Aracı'nın GNOME/Wayland karşılığı — PyQt6 · video oynatıcı + düzenleyici · OCR EasyOCR · tek .deb (340 MB)</div>
     </div>
   </div>
   <nav>
@@ -62,6 +62,7 @@
     <a href="#boyut">Boyutlar</a>
     <a href="#karsilastirma">Python ↔ Rust</a>
     <a href="raporlar/karsilastirma-raporu.html">Karşılaştırma raporu</a>
+    <a href="raporlar/dagitim-raporu.html">Dağıtım raporu</a>
     <a href="https://github.com/huseyin-karaoglu/ekran-alintisi">GitHub</a>
   </nav>
 </div>
@@ -71,19 +72,19 @@
 
 <section>
   <div class="hero-cta">
-    <a class="btn primary" href="https://github.com/huseyin-karaoglu/ekran-alintisi/archive/refs/heads/main.tar.gz">⬇ Kaynak indir (2,7 MB)</a>
-    <a class="btn" href="https://github.com/huseyin-karaoglu/ekran-alintisi">Kaynak kod</a>
-    <a class="btn" href="https://github.com/huseyin-karaoglu/ekran-alintisi-rs">Rust sürümü (önerilen)</a>
+    <a class="btn primary" href="https://github.com/huseyin-karaoglu/ekran-alintisi/releases/latest/download/ekran-alintisi-py_1.0.0_amd64.deb">⬇ .deb indir (340 MB)</a>
+    <a class="btn" href="https://github.com/huseyin-karaoglu/ekran-alintisi/archive/refs/heads/main.tar.gz">Kaynak indir (2,7 MB)</a>
+    <a class="btn" href="https://github.com/huseyin-karaoglu/ekran-alintisi-rs">Rust sürümü (8,5 MB)</a>
   </div>
   <div class="grid">
-    <div class="stat"><b>1,8 GB</b><span>venv ile kurulum</span></div>
-    <div class="stat"><b>2,7 MB</b><span>kaynak (37 dosya)</span></div>
+    <div class="stat"><b>340 MB</b><span>.deb indirme (gömülü)</span></div>
+    <div class="stat"><b>1,65 GB</b><span>kurulu disk</span></div>
     <div class="stat"><b>38/38</b><span>selftest</span></div>
-    <div class="stat"><b>13.281</b><span>satır Python</span></div>
-    <div class="stat"><b>PyQt6</b><span>Qt6 · Wayland/XWayland</span></div>
+    <div class="stat"><b>13.281</b><span>satır Python · 37 dosya</span></div>
+    <div class="stat"><b>PyQt6</b><span>Qt 6.12 · Wayland/XWayland</span></div>
     <div class="stat"><b>GNOME 45+</b><span>Wayland + XWayland</span></div>
   </div>
-  <div class="warn"><b>Not:</b> Bu <b>ilk sürüm</b> referans uygulamadır ve Python 3.12 + ≈ 1,8 GB'lık sanal ortam gerektirir.
+  <div class="warn"><b>Not:</b> Bu <b>ilk sürüm</b> referans uygulamadır; gömülü CPython 3.12 + PyQt6 + torch/EasyOCR içerir.
   Günlük kullanım için tek ikilili, 8,5 MB'lık <a href="https://github.com/huseyin-karaoglu/ekran-alintisi-rs">Rust sürümü</a> önerilir.
   Bu sürüm video düzenleyici (uygulama içi oynatma/kırpma) gibi bazı ek özelliklerde hâlâ tek kapsamlı sürümdür.</div>
 </section>
@@ -96,53 +97,59 @@
   <p><span class="pill">Kaydetme</span>PNG, JPEG, BMP, HTML; GIF (video). Otomatik ad <code>YYYY-MM-DD HH-MM-SS.ext</code>, dosya adı öneki, çakışmada <code>(2)</code>.</p>
 </div>
 <div class="card">
-  <p><span class="pill">Ekran kaydı + video</span>Bölge / pencere / tam ekran · mp4/webm/mkv/mov/avi · ses: sessiz / mikrofon / sistem / ikisi · kayıt çubuğu kaydedilen alanın dışında · kayıt sırasında ana pencere kırmızı kayıt şeridi · <b>uygulama içi oynatıcı + video düzenleyici</b> (kırp, döndür, ses, hız, GIF).</p>
+  <p><span class="pill">Ekran kaydı + video</span>Bölge / pencere / tam ekran · mp4/webm/mkv/mov/avi · ses: sessiz / mikrofon / sistem / ikisi · kayıt çubuğu kaydedilen alanın dışında · kayıt sırasında ana pencerede kırmızı kayıt şeridi · <b>uygulama içi oynatıcı + video düzenleyici</b> (kırp, döndür, ses, hız, GIF).</p>
   <p><span class="pill">Renk seçici</span>Canlı kod göstergesi (saydam katman, anlık HEX/RGB/HSL), canlı akış · GNOME saydam seçici · mercek kipleri.</p>
   <p><span class="pill">Tepsi</span>Qt QSystemTrayIcon — tek simge, menü: alıntılar, ekran kaydı, gecikme, profiller, Son işlemi tekrarla, Ayarlar, Çıkış.</p>
   <p><span class="pill">Ayarlar</span>Görünüm (Koyu/Açık/Otomatik), Profiller (Varsayılan + kullanıcı), klasörler, video sesi/fps/biçim, OCR dili · <b>Kısayollar</b>: 31 eylem, düzenlenebilir tablo, GNOME sistem kısayolları (<code>Super+Shift+S</code> vb.).</p>
 </div>
 </div>
 
-<h2 id="kurulum"><span class="n">02</span>Kurulum (kaynaktan)</h2>
+<h2 id="kurulum"><span class="n">02</span>Kurulum</h2>
+<div class="two">
 <div class="card">
-<p>Gereken: Python 3.12 (veya <code>venv</code> modülü olan Python 3.10+), internet (pip), <code>ffmpeg</code>, GNOME 45+.</p>
+<h3 style="margin-top:0">.deb ile (Ubuntu/Debian)</h3>
+<pre>sudo apt install ./ekran-alintisi-py_1.0.0_amd64.deb
+ekran-alintisi home                    # veya menüden "Ekran Alıntısı (Python)"
+ekran-alintisi hotkeys install         # Super+Shift+S vb.</pre>
+<p style="font-size:13px;color:var(--tx2)">Kaldırma: <code>sudo apt remove ekran-alintisi-py</code> · 340 MB indirme, 1,65 GB disk; ek indirme gerekmez (gömülü CPython + tüm paketler).</p>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Kaynaktan (venv/pip)</h3>
 <pre>git clone https://github.com/huseyin-karaoglu/ekran-alintisi
 cd ekran-alintisi
 ./install.sh            # .venv + requirements.txt (PyQt6, numpy, python-xlib, Pillow, easyocr)
                         # ikon, ~/.local/bin bağlantısı, .desktop, GNOME eklentisi
 ./install.sh --hotkeys  # GNOME kısayollarını da kur
 ./bin/ekran-alintisi home</pre>
-<p style="font-size:13px;color:var(--tx2)">İlk kurulumda pip ≈ 1,7 GB indirir (torch 827 MB, PyQt6 274 MB, opencv 173 MB, scipy 83 MB…). İlk OCR'da EasyOCR modelleri 95 MB (≈ <code>~/.EasyOCR</code>).</p>
+<p style="font-size:13px;color:var(--tx2)">Python 3.12 (veya venv'li 3.10+) · pip ≈ 1,7 GB indirir · ilk OCR'da EasyOCR modelleri 95 MB.</p>
+</div>
 </div>
 
 <h2 id="gereksinimler"><span class="n">03</span>Gereksinimler</h2>
 <table>
   <tr><th>Bileşen</th><th>Gereksinim</th></tr>
-  <tr><td>OS</td><td>Ubuntu 24.04+ (Python 3.12; <code>python3-venv</code>) · Python 3.10+ ile 22.04 de olur</td></tr>
-  <tr><td>Masaüstü</td><td>GNOME 46+ (org.gnome.Shell.Screencast), xdg-desktop-portal (Screenshot + ScreenCast), PipeWire, D-Bus</td></tr>
-  <tr><td>Sistem araçları</td><td><code>ffmpeg</code>, <code>gdbus</code>, <code>libxcb-cursor0</code> (kayıt çubuğu XWayland'de) — <code>pw-record</code></td></tr>
-  <tr><td>Python paketleri</td><td>PyQt6 ≥ 6.6 · numpy ≥ 1.26 · python-xlib ≥ 0.33 · Pillow ≥ 10 · easyocr ≥ 1.7 (torch-cpu)</td></tr>
+  <tr><td>OS (deb)</td><td>Ubuntu 22.04+ / Debian 12+ (glibc ≥ 2.35) · kaynak kurulum için Python 3.10+ (3.12 önerilir)</td></tr>
+  <tr><td>Masaüstü</td><td>GNOME 45+ (Wayland + XWayland), <code>org.gnome.Shell.Screencast</code>, xdg-desktop-portal-gnome, PipeWire, D-Bus</td></tr>
+  <tr><td>Paketler</td><td><code>ffmpeg, pipewire-bin, python3-gi, gir1.2-glib-2.0, libgl1, libegl1, libxkbcommon-x11-0, libx11-6, libxcb-cursor0, libxcb-* (Qt xcb), libfontconfig1, libfreetype6</code></td></tr>
+  <tr><td>Python paketleri</td><td>deb ile gömülü (PyQt6 6.12, numpy 2.5, Pillow 13, torch 2.16-cpu, easyocr 1.7, opencv, scipy) — kaynak kurulumda <code>requirements.txt</code></td></tr>
   <tr><td>GPU</td><td>Qt OpenGL (yazılımsal GL de olur)</td></tr>
   <tr><td>Tepsi</td><td>Qt <code>QSystemTrayIcon</code> (XWayland SNI)</td></tr>
-  <tr><td>Pencere listesi</td><td><code>ea-windowlist@ekranalintisi.dev</code> GNOME uzantısı (kurulumda kopyalanır, oturum açılışında etkinleşir)</td></tr>
-  <tr><td>Disk / bellek</td><td>≈ 1,83 GB (.venv + yorumlayıcı) · 125 MB RSS (boşta)</td></tr>
+  <tr><td>Pencere listesi</td><td><code>ea-windowlist@ekranalintisi.dev</code> GNOME uzantısı (isteğe bağlı; "Uygulamadan alıntı" için)</td></tr>
+  <tr><td>Disk / bellek</td><td>deb: 340 MB indirme / 1,65 GB kurulu · kaynak+venv: ≈ 1,83 GB · 125 MB RSS (boşta)</td></tr>
 </table>
 
 <h2 id="ekranlar"><span class="n">04</span>Ekranlar</h2>
-<div class="two">
-  <div><img class="shot" src="img/python-ana-pencere.png" alt="Python sürümü ana pencere"><p style="font-size:12.5px;color:var(--tx2)">Python sürümü — ana pencere</p></div>
-  <div><img class="shot" src="img/rust-ana-pencere.png" alt="Rust sürümü ana pencere"><p style="font-size:12.5px;color:var(--tx2)">Rust sürümü — aynı arayüz ilkeleri, tek ikili</p></div>
-</div>
+<img class="shot" src="img/python-ana-pencere.png" alt="Ekran Alıntısı ana penceresi (Python sürümü)">
+<p style="font-size:12.5px;color:var(--tx2)">Python sürümü — ana pencere: + Yeni, mod (Dikdörtgen), Gecikme, Profil, Mükemmel ekran görüntüsü, Renk seçici; Son ekran alıntıları; durum çubuğu ve Ayarlar.</p>
 
-<h2 id="boyut"><span class="n">05</span>Boyutlar (ilk sürüm)</h2>
+<h2 id="boyut"><span class="n">05</span>Boyutlar</h2>
 <table>
   <tr><th>Kalem</th><th>Boyut</th></tr>
   <tr><td>Kaynak ağacı (venv hariç)</td><td>2,7 MB · 37 dosya · 13.281 satır</td></tr>
   <tr><td>Kaynak arşivi (tar.gz)</td><td>≈ 1,9 MB</td></tr>
-  <tr><td>Sanal ortam <code>.venv</code></td><td><b>1,6 GB</b> (torch 827 MB, PyQt6 274 MB, opencv 173 MB, scipy 83 MB, sympy 43 MB…)</td></tr>
-  <tr><td>Yorumlayıcı (uv CPython 3.12)</td><td>227 MB</td></tr>
-  <tr><td><b>Kurulu toplam</b></td><td><b>≈ 1,83 GB</b></td></tr>
-  <tr><td>Kullanıcıya indirme</td><td>≈ 1,5–1,7 GB (pip, ağ gerekir)</td></tr>
+  <tr><td><b>.deb indirme</b></td><td><b>340 MB</b> (gömülü CPython 3.12 + 1,6 GB site-packages, xz)</td></tr>
+  <tr><td><b>.deb kurulu</b></td><td><b>≈ 1,65 GB</b> (/opt/ekran-alintisi-python)</td></tr>
+  <tr><td>Kaynak kurulum (.venv + pip)</td><td>≈ 1,83 GB (.venv 1,6 GB + uv CPython 227 MB)</td></tr>
   <tr><td>İlk OCR'da ek</td><td>EasyOCR modelleri 95 MB</td></tr>
   <tr><td>Boşta bellek (RSS)</td><td>125 MB</td></tr>
 </table>
@@ -151,13 +158,14 @@ cd ekran-alintisi
 <table>
   <tr><th>Konu</th><th>Python — ilk sürüm</th><th>Rust — yeni sürüm</th></tr>
   <tr><td>Arayüz</td><td>PyQt6 / Qt6</td><td>eframe / egui 0.38 (glow)</td></tr>
-  <tr><td>Kurulum</td><td>Python 3.12 + .venv (pip) ≈ 1,8 GB</td><td><b>tek .deb 8,5 MB</b> — Python gerekmez</td></tr>
+  <tr><td>Kurulum dosyası</td><td><b>.deb 340 MB</b> (gömülü) veya kaynak + pip ≈ 1,7 GB</td><td><b>.deb 8,5 MB</b> — Python gerekmez</td></tr>
+  <tr><td>Kurulu disk</td><td>≈ 1,65 GB</td><td>≈ 34 MB</td></tr>
   <tr><td>Kod</td><td>37 dosya · 13.281 satır · 2,7 MB</td><td>21 modül · 9.399 satır · 844 KB</td></tr>
   <tr><td>Test</td><td>selftest 38/38</td><td>cargo test 20/20</td></tr>
   <tr><td>Boşta RSS</td><td>125 MB</td><td>183 MB</td></tr>
-  <tr><td>OCR</td><td>varsayılan (torch 827 MB)</td><td>isteğe bağlı köprü</td></tr>
+  <tr><td>OCR</td><td>dahili (torch 827 MB)</td><td>isteğe bağlı köprü (Python venv)</td></tr>
   <tr><td>Video düzenleyici</td><td><b>var</b> (oynatıcı + düzenleyici)</td><td>sonuç penceresi: Oynat / Klasör / GIF</td></tr>
-  <tr><td>OS uyumluluğu</td><td>Python 3.10+ (Ubuntu 22.04+)</td><td>bu ikili Ubuntu 26.04+ (glibc 2.43)</td></tr>
+  <tr><td>OS uyumluluğu</td><td>Ubuntu 22.04+ / Debian 12+ (glibc ≥ 2.35)</td><td>bu ikili Ubuntu 26.04+ (glibc 2.43)</td></tr>
 </table>
 <p>Ayrıntılı: <a href="raporlar/karsilastirma-raporu.html">Karşılaştırma raporu</a> · <a href="raporlar/dagitim-raporu.html">Dağıtım raporu</a> · Rust sürümü sayfası: <a href="https://huseyin-karaoglu.github.io/ekran-alintisi-rs/">huseyin-karaoglu.github.io/ekran-alintisi-rs</a></p>
 

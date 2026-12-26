@@ -1,0 +1,13 @@
+# Ekran Alıntısı — çalışma zamanı bağımlılıkları
+# Kurulum:  python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
+# (./install.sh bu adımı kendisi de yapar.)
+
+PyQt6>=6.6
+numpy>=1.26
+python-xlib>=0.33          # XWayland pencerelerinin geometrisi (pencere yakalama)
+
+# OCR ("Metni kopyala" / tablo çıkar) — isteğe bağlı ama önerilir.
+# Kurulmazsa uygulama çalışır, yalnız OCR düğmeleri "OCR kurulu değil" uyarısı verir.
+# İlk kullanımda EasyOCR modelleri indirilir (~100 MB).
+Pillow>=10
+easyocr>=1.7

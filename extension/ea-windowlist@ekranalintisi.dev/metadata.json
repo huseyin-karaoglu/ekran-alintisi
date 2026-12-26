@@ -1,0 +1,7 @@
+{
+  "uuid": "ea-windowlist@ekranalintisi.dev",
+  "name": "Ekran Alıntısı — Pencere Listesi",
+  "description": "Ekran Alıntısı aracına görünür pencerelerin gerçek konum/boyutlarını D-Bus üzerinden verir (pencere yakalama için).",
+  "shell-version": ["46", "47", "48", "49", "50"],
+  "version": 1
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekran Alıntısı — Python sürümü (ilk)</title>
+<meta name="description" content="Windows 11 Ekran Alıntısı Aracı'nın GNOME/Wayland karşılığı — PyQt6 ile ilk sürüm. Video oynatıcı + düzenleyici, OCR EasyOCR.">
+<style>
+  :root { --bg:#16181d; --card:#1e2129; --bd:#2e3340; --tx:#e8eaf0; --tx2:#a8aebb; --ac:#60cdff; --ok:#3ddc97; --wn:#ffb900; --py:#ffd43b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#101216; color:var(--tx); font:15px/1.6 "Inter","Ubuntu","Cantarell",system-ui,sans-serif; }
+  a { color:var(--ac); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 24px; }
+  header { background:linear-gradient(180deg,#2a2718 0%,#16181d 100%); border-bottom:1px solid var(--bd); }
+  .top { display:flex; align-items:center; gap:16px; padding:22px 0 10px; }
+  .top img { width:64px; height:64px; border-radius:14px; }
+  .top h1 { margin:0; font-size:26px; letter-spacing:-0.02em; }
+  .top .tag { color:var(--tx2); font-size:13.5px; margin-top:2px; }
+  nav { display:flex; gap:18px; flex-wrap:wrap; padding:6px 0 16px; font-size:13.5px; }
+  nav a { color:var(--tx2); } nav a:hover { color:var(--ac); }
+  h2 { font-size:19px; margin:34px 0 12px; }
+  h2 .n { color:var(--py); margin-right:8px; }
+  p { color:#cfd4de; }
+  .hero-cta { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 6px; }
+  .btn { display:inline-block; padding:9px 16px; border-radius:8px; font-weight:600; font-size:13.5px; border:1px solid var(--bd); color:var(--tx); background:var(--card); }
+  .btn.primary { background:var(--py); color:#0a0a0a; border-color:var(--py); }
+  .btn:hover { text-decoration:none; filter:brightness(1.08); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0; }
+  .stat { background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:12px 14px; }
+  .stat b { display:block; font-size:22px; letter-spacing:-0.02em; }
+  .stat span { color:var(--tx2); font-size:12px; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:16px 18px; }
+  .shot { border-radius:12px; border:1px solid var(--bd); max-width:100%; display:block; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:760px){ .two { grid-template-columns:1fr; } }
+  table { border-collapse:collapse; width:100%; background:var(--card); border-radius:10px; overflow:hidden; border:1px solid var(--bd); font-size:13.5px; }
+  th { text-align:left; background:#262a35; color:var(--tx2); font-weight:600; padding:8px 10px; font-size:12.5px; }
+  td { padding:7px 10px; border-top:1px solid var(--bd); vertical-align:top; }
+  code { background:#11131a; padding:1px 6px; border-radius:5px; font:12.5px "JetBrains Mono","DejaVu Sans Mono",monospace; color:#cfe6ff; }
+  pre { background:#11131a; border:1px solid var(--bd); border-radius:8px; padding:12px 14px; overflow-x:auto; font:12.5px/1.55 "JetBrains Mono","DejaVu Sans Mono",monospace; color:#d7dbe6; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:20px; font-size:11px; font-weight:700; background:#2d2a1e; color:var(--py); border:1px solid #5c5022; margin-right:6px; }
+  .warn { background:#2e2a1a; border-left:3px solid var(--wn); border-radius:6px; padding:10px 14px; margin:12px 0; font-size:13.5px; }
+  footer { border-top:1px solid var(--bd); margin-top:44px; padding:18px 0 30px; color:var(--tx2); font-size:12.5px; }
+  ul { padding-left:20px; } li { margin:3px 0; color:#cfd4de; }
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+  <div class="top">
+    <img src="img/icon.png" alt="Ekran Alıntısı">
+    <div>
+      <h1>Ekran Alıntısı <span style="font-size:13px;font-weight:500;color:var(--py)">Python sürümü · ilk sürüm</span></h1>
+      <div class="tag">Windows 11 Ekran Alıntısı Aracı'nın GNOME/Wayland karşılığı — PyQt6 · Video oynatıcı + düzenleyici · OCR EasyOCR</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#ozellikler">Özellikler</a>
+    <a href="#kurulum">Kurulum</a>
+    <a href="#gereksinimler">Gereksinimler</a>
+    <a href="#ekranlar">Ekranlar</a>
+    <a href="#boyut">Boyutlar</a>
+    <a href="#karsilastirma">Python ↔ Rust</a>
+    <a href="raporlar/karsilastirma-raporu.html">Karşılaştırma raporu</a>
+    <a href="https://github.com/huseyin-karaoglu/ekran-alintisi">GitHub</a>
+  </nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <div class="hero-cta">
+    <a class="btn primary" href="https://github.com/huseyin-karaoglu/ekran-alintisi/archive/refs/heads/main.tar.gz">⬇ Kaynak indir (2,7 MB)</a>
+    <a class="btn" href="https://github.com/huseyin-karaoglu/ekran-alintisi">Kaynak kod</a>
+    <a class="btn" href="https://github.com/huseyin-karaoglu/ekran-alintisi-rs">Rust sürümü (önerilen)</a>
+  </div>
+  <div class="grid">
+    <div class="stat"><b>1,8 GB</b><span>venv ile kurulum</span></div>
+    <div class="stat"><b>2,7 MB</b><span>kaynak (37 dosya)</span></div>
+    <div class="stat"><b>38/38</b><span>selftest</span></div>
+    <div class="stat"><b>13.281</b><span>satır Python</span></div>
+    <div class="stat"><b>PyQt6</b><span>Qt6 · Wayland/XWayland</span></div>
+    <div class="stat"><b>GNOME 45+</b><span>Wayland + XWayland</span></div>
+  </div>
+  <div class="warn"><b>Not:</b> Bu <b>ilk sürüm</b> referans uygulamadır ve Python 3.12 + ≈ 1,8 GB'lık sanal ortam gerektirir.
+  Günlük kullanım için tek ikilili, 8,5 MB'lık <a href="https://github.com/huseyin-karaoglu/ekran-alintisi-rs">Rust sürümü</a> önerilir.
+  Bu sürüm video düzenleyici (uygulama içi oynatma/kırpma) gibi bazı ek özelliklerde hâlâ tek kapsamlı sürümdür.</div>
+</section>
+
+<h2 id="ozellikler"><span class="n">01</span>Özellikler</h2>
+<div class="two">
+<div class="card">
+  <p><span class="pill">Alıntı</span>Dikdörtgen · Serbest biçimli · Pencere · Tam ekran · Uygulamadan alıntı · Gecikme (0/1/3/5/10 sn) — saydam canlı katman, büyüteç, artı çizgisi, yapışma, iki tıklamayla seçim, "Mükemmel ekran görüntüsü".</p>
+  <p><span class="pill">Düzenleyici</span>Kalem, fosforlu, şekil, emoji, redaksiyon, kırpma, döndürme, metin; OCR (EasyOCR, yerel): metin kopyala, e-posta/telefon redaksiyonu, tablo (TSV); Görselden ara (Google Lens · Yandex · Bing · DuckDuckGo); Kopyala · Kaydet · Farklı kaydet · Paylaş · Yazdır.</p>
+  <p><span class="pill">Kaydetme</span>PNG, JPEG, BMP, HTML; GIF (video). Otomatik ad <code>YYYY-MM-DD HH-MM-SS.ext</code>, dosya adı öneki, çakışmada <code>(2)</code>.</p>
+</div>
+<div class="card">
+  <p><span class="pill">Ekran kaydı + video</span>Bölge / pencere / tam ekran · mp4/webm/mkv/mov/avi · ses: sessiz / mikrofon / sistem / ikisi · kayıt çubuğu kaydedilen alanın dışında · kayıt sırasında ana pencere kırmızı kayıt şeridi · <b>uygulama içi oynatıcı + video düzenleyici</b> (kırp, döndür, ses, hız, GIF).</p>
+  <p><span class="pill">Renk seçici</span>Canlı kod göstergesi (saydam katman, anlık HEX/RGB/HSL), canlı akış · GNOME saydam seçici · mercek kipleri.</p>
+  <p><span class="pill">Tepsi</span>Qt QSystemTrayIcon — tek simge, menü: alıntılar, ekran kaydı, gecikme, profiller, Son işlemi tekrarla, Ayarlar, Çıkış.</p>
+  <p><span class="pill">Ayarlar</span>Görünüm (Koyu/Açık/Otomatik), Profiller (Varsayılan + kullanıcı), klasörler, video sesi/fps/biçim, OCR dili · <b>Kısayollar</b>: 31 eylem, düzenlenebilir tablo, GNOME sistem kısayolları (<code>Super+Shift+S</code> vb.).</p>
+</div>
+</div>
+
+<h2 id="kurulum"><span class="n">02</span>Kurulum (kaynaktan)</h2>
+<div class="card">
+<p>Gereken: Python 3.12 (veya <code>venv</code> modülü olan Python 3.10+), internet (pip), <code>ffmpeg</code>, GNOME 45+.</p>
+<pre>git clone https://github.com/huseyin-karaoglu/ekran-alintisi
+cd ekran-alintisi
+./install.sh            # .venv + requirements.txt (PyQt6, numpy, python-xlib, Pillow, easyocr)
+                        # ikon, ~/.local/bin bağlantısı, .desktop, GNOME eklentisi
+./install.sh --hotkeys  # GNOME kısayollarını da kur
+./bin/ekran-alintisi home</pre>
+<p style="font-size:13px;color:var(--tx2)">İlk kurulumda pip ≈ 1,7 GB indirir (torch 827 MB, PyQt6 274 MB, opencv 173 MB, scipy 83 MB…). İlk OCR'da EasyOCR modelleri 95 MB (≈ <code>~/.EasyOCR</code>).</p>
+</div>
+
+<h2 id="gereksinimler"><span class="n">03</span>Gereksinimler</h2>
+<table>
+  <tr><th>Bileşen</th><th>Gereksinim</th></tr>
+  <tr><td>OS</td><td>Ubuntu 24.04+ (Python 3.12; <code>python3-venv</code>) · Python 3.10+ ile 22.04 de olur</td></tr>
+  <tr><td>Masaüstü</td><td>GNOME 46+ (org.gnome.Shell.Screencast), xdg-desktop-portal (Screenshot + ScreenCast), PipeWire, D-Bus</td></tr>
+  <tr><td>Sistem araçları</td><td><code>ffmpeg</code>, <code>gdbus</code>, <code>libxcb-cursor0</code> (kayıt çubuğu XWayland'de) — <code>pw-record</code></td></tr>
+  <tr><td>Python paketleri</td><td>PyQt6 ≥ 6.6 · numpy ≥ 1.26 · python-xlib ≥ 0.33 · Pillow ≥ 10 · easyocr ≥ 1.7 (torch-cpu)</td></tr>
+  <tr><td>GPU</td><td>Qt OpenGL (yazılımsal GL de olur)</td></tr>
+  <tr><td>Tepsi</td><td>Qt <code>QSystemTrayIcon</code> (XWayland SNI)</td></tr>
+  <tr><td>Pencere listesi</td><td><code>ea-windowlist@ekranalintisi.dev</code> GNOME uzantısı (kurulumda kopyalanır, oturum açılışında etkinleşir)</td></tr>
+  <tr><td>Disk / bellek</td><td>≈ 1,83 GB (.venv + yorumlayıcı) · 125 MB RSS (boşta)</td></tr>
+</table>
+
+<h2 id="ekranlar"><span class="n">04</span>Ekranlar</h2>
+<div class="two">
+  <div><img class="shot" src="img/python-ana-pencere.png" alt="Python sürümü ana pencere"><p style="font-size:12.5px;color:var(--tx2)">Python sürümü — ana pencere</p></div>
+  <div><img class="shot" src="img/rust-ana-pencere.png" alt="Rust sürümü ana pencere"><p style="font-size:12.5px;color:var(--tx2)">Rust sürümü — aynı arayüz ilkeleri, tek ikili</p></div>
+</div>
+
+<h2 id="boyut"><span class="n">05</span>Boyutlar (ilk sürüm)</h2>
+<table>
+  <tr><th>Kalem</th><th>Boyut</th></tr>
+  <tr><td>Kaynak ağacı (venv hariç)</td><td>2,7 MB · 37 dosya · 13.281 satır</td></tr>
+  <tr><td>Kaynak arşivi (tar.gz)</td><td>≈ 1,9 MB</td></tr>
+  <tr><td>Sanal ortam <code>.venv</code></td><td><b>1,6 GB</b> (torch 827 MB, PyQt6 274 MB, opencv 173 MB, scipy 83 MB, sympy 43 MB…)</td></tr>
+  <tr><td>Yorumlayıcı (uv CPython 3.12)</td><td>227 MB</td></tr>
+  <tr><td><b>Kurulu toplam</b></td><td><b>≈ 1,83 GB</b></td></tr>
+  <tr><td>Kullanıcıya indirme</td><td>≈ 1,5–1,7 GB (pip, ağ gerekir)</td></tr>
+  <tr><td>İlk OCR'da ek</td><td>EasyOCR modelleri 95 MB</td></tr>
+  <tr><td>Boşta bellek (RSS)</td><td>125 MB</td></tr>
+</table>
+
+<h2 id="karsilastirma"><span class="n">06</span>Python (ilk sürüm) ↔ Rust (yeni)</h2>
+<table>
+  <tr><th>Konu</th><th>Python — ilk sürüm</th><th>Rust — yeni sürüm</th></tr>
+  <tr><td>Arayüz</td><td>PyQt6 / Qt6</td><td>eframe / egui 0.38 (glow)</td></tr>
+  <tr><td>Kurulum</td><td>Python 3.12 + .venv (pip) ≈ 1,8 GB</td><td><b>tek .deb 8,5 MB</b> — Python gerekmez</td></tr>
+  <tr><td>Kod</td><td>37 dosya · 13.281 satır · 2,7 MB</td><td>21 modül · 9.399 satır · 844 KB</td></tr>
+  <tr><td>Test</td><td>selftest 38/38</td><td>cargo test 20/20</td></tr>
+  <tr><td>Boşta RSS</td><td>125 MB</td><td>183 MB</td></tr>
+  <tr><td>OCR</td><td>varsayılan (torch 827 MB)</td><td>isteğe bağlı köprü</td></tr>
+  <tr><td>Video düzenleyici</td><td><b>var</b> (oynatıcı + düzenleyici)</td><td>sonuç penceresi: Oynat / Klasör / GIF</td></tr>
+  <tr><td>OS uyumluluğu</td><td>Python 3.10+ (Ubuntu 22.04+)</td><td>bu ikili Ubuntu 26.04+ (glibc 2.43)</td></tr>
+</table>
+<p>Ayrıntılı: <a href="raporlar/karsilastirma-raporu.html">Karşılaştırma raporu</a> · <a href="raporlar/dagitim-raporu.html">Dağıtım raporu</a> · Rust sürümü sayfası: <a href="https://huseyin-karaoglu.github.io/ekran-alintisi-rs/">huseyin-karaoglu.github.io/ekran-alintisi-rs</a></p>
+
+</main>
+<footer><div class="wrap">Ekran Alıntısı — MIT lisansı · Türkçe arayüz · GNOME Wayland · Python (ilk sürüm) 2026</div></footer>
+</body>
+</html>

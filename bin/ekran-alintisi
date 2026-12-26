@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Ekran Alıntısı Aracı başlatıcı: sanal ortamı ve temiz ortam değişkenlerini garanti eder.
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+unset PYTHONPATH PYTHONHOME VIRTUAL_ENV PYTHONSTARTUP
+cd "$ROOT" || exit 1
+export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-wayland;xcb}"
+export QT_QPA_PLATFORMTHEME=""
+export QT_LOGGING_RULES="${QT_LOGGING_RULES:-qt.qpa.*=false}"
+exec "$ROOT/.venv/bin/python" -m app.main "$@"
